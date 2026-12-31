@@ -1,0 +1,10 @@
+{
+  "name": "Sabbura",
+  "short_name": "Sabbura",
+  "description": "Live classes on a blackboard. Come in late and miss nothing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#dfece5",
+  "theme_color": "#1f5a55",
+  "icons": [{ "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" }]
+}

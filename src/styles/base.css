@@ -1,0 +1,360 @@
+@import '@fontsource-variable/besley/index.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
+
+:root {
+  /* A school corridor: a pale wall, and below the line the oil paint that can be wiped. */
+  --wall: #dfece5;
+  --wall-deep: #cfe0d7;
+  --low: #1f5a55;
+  --low-deep: #17443f;
+  --line: #0f3b38;
+  --slate: rgb(30 39 40);
+  --wood: #b08a5e;
+  --wood-dark: #7d5d3b;
+
+  --paper: #ffffff;
+  --faint: #f3f8f5;
+  --rule: #d3dfd9;
+  --edge: #9db5ab;
+  --ink: #14211f;
+  --soft: #4a5f59;
+
+  /* Only for a class that is on. */
+  --on: #cf3a22;
+  --on-ink: #b3301c;
+  --right: #22754a;
+  --right-pale: #e0f1e6;
+  --wrong: #a5342a;
+  --wrong-pale: #f9e7e4;
+  --mark: #f2cf4a;
+  --mark-pale: #fbf1c9;
+
+  --display: 'Besley Variable', Georgia, serif;
+  --text: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --small: 0.875rem;
+  --gap: clamp(16px, 2.6vw, 32px);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--text);
+  font-synthesis: none;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(1.7rem, 1.2rem + 1.7vw, 2.4rem);
+}
+h2 {
+  font-size: 1.3rem;
+}
+h3 {
+  font-size: 1.06rem;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: var(--low);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--line);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.dark :focus-visible {
+  outline-color: var(--mark);
+}
+::selection {
+  background: var(--mark);
+  color: var(--ink);
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.soft {
+  color: var(--soft);
+}
+.small {
+  font-size: var(--small);
+}
+.numbers {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ---- buttons and fields ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--low);
+  border-radius: 5px;
+  background: var(--low);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    transform 0.08s;
+}
+.btn:hover {
+  background: var(--low-deep);
+  border-color: var(--low-deep);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.5;
+}
+.btn.light {
+  border-color: var(--edge);
+  background: var(--paper);
+  color: var(--line);
+}
+.btn.light:hover {
+  border-color: var(--low);
+  background: var(--faint);
+}
+.btn.bare {
+  padding-inline: 10px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--low);
+}
+.btn.bare:hover {
+  background: rgb(31 90 85 / 0.09);
+}
+.btn.danger {
+  border-color: var(--wrong);
+  background: var(--wrong);
+}
+.btn.tight {
+  min-height: 34px;
+  padding: 5px 11px;
+  font-size: var(--small);
+}
+@media (pointer: coarse) {
+  .btn.tight {
+    min-height: 40px;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+}
+.field > span {
+  font-weight: 600;
+  font-size: var(--small);
+}
+.field small {
+  color: var(--soft);
+}
+input[type='text'],
+input[type='password'],
+input[type='number'],
+input[type='date'],
+input[type='time'],
+input[type='search'],
+select,
+textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1.5px solid var(--edge);
+  border-radius: 5px;
+  background: var(--paper);
+}
+textarea {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+select {
+  appearance: none;
+  padding-right: 32px;
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230f3b38' stroke-width='2'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgb(31 90 85 / 0.35);
+  outline-offset: 0;
+  border-color: var(--low);
+}
+input[type='checkbox'],
+input[type='radio'] {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--low);
+}
+input[type='range'] {
+  accent-color: var(--low);
+}
+
+/* ---- surfaces ---- */
+
+.sheet-paper {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+}
+/* A sign of enamel, as it hangs next to the doors of old schools. */
+.plate {
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    inset 0 0 0 5px var(--low),
+    0 1px 2px rgb(15 59 56 / 0.28);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--wall);
+  color: var(--line);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.tag.on {
+  background: var(--on);
+  color: #fff;
+}
+.tag.right {
+  background: var(--right-pale);
+  color: #14532f;
+}
+.tag.wrong {
+  background: var(--wrong-pale);
+  color: #83251d;
+}
+.tag.mark {
+  background: var(--mark-pale);
+  color: #574200;
+}
+
+/* ---- lists that are read from left to right ---- */
+
+.list {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.list th {
+  padding: 9px 12px;
+  border-bottom: 1.5px solid var(--edge);
+  color: var(--soft);
+  font-size: var(--small);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+.list td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+.list tr:last-child td {
+  border-bottom: 0;
+}
+.list tbody tr:hover {
+  background: var(--faint);
+}
+.list .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /learn/
+Disallow: /teach/
+Disallow: /office/
+Disallow: /practice/
